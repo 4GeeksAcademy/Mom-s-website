@@ -4,15 +4,24 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Contact | FlowFreight</title>
+    <meta name="theme-color" content="#1e72b6" />
     <link rel="stylesheet" href="site.css" />
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
     <header class="site-header">
       <div class="logo-block">
+        <a class="brand-row" href="index.html">
+          <img class="brand-logo" src="Assets/flowfreight-logo.png" alt="" width="45" height="45" />
+          <span class="company-name">FlowFreight</span>
+        </a>
         <p class="logo-title">Compliance, Bookkeeping &amp; Tax Solutions</p>
         <p class="logo-subtitle">For Trucking Companies</p>
       </div>
-      <nav class="main-nav" aria-label="Primary">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        <span aria-hidden="true">&#9776;</span> Menu
+      </button>
+      <nav id="main-nav" class="main-nav" aria-label="Primary">
         <a href="index.html">Home</a>
         <a href="about.html">About Us</a>
         <a href="services.html">Services</a>
@@ -20,12 +29,12 @@
         <a href="us-operations.html">U.S. Operations</a>
         <a href="financial-services.html">Financial Services</a>
         <a href="resources.html">Resources</a>
-        <a class="active" href="contact.html">Contact us</a>
+        <a class="active" aria-current="page" href="contact.html">Contact</a>
       </nav>
-      <a class="btn btn-primary" href="contact.html">Request Consultation</a>
+      <a class="btn btn-primary header-cta" href="contact.html">Request Consultation</a>
     </header>
 
-    <main>
+    <main id="main">
       <section class="page-hero"><h1>Tell Us About Your Business</h1></section>
       <section class="page-content form-grid">
         <article class="card">
@@ -54,16 +63,16 @@
             <input type="hidden" name="_template" value="table" />
             <input type="hidden" name="_next" value="https://flowfreight.ca/thank-you.html" />
             <label for="name">Name</label>
-            <input id="name" type="text" name="name" required />
+            <input id="name" type="text" name="name" autocomplete="name" required />
 
             <label for="company">Company</label>
-            <input id="company" type="text" name="company" required />
+            <input id="company" type="text" name="company" autocomplete="organization" required />
 
             <label for="email">Email</label>
-            <input id="email" type="email" name="email" required />
+            <input id="email" type="email" name="email" autocomplete="email" spellcheck="false" required />
 
             <label for="phone">Phone</label>
-            <input id="phone" type="tel" name="phone" required />
+            <input id="phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" required />
 
             <label for="concern">Primary Concern</label>
             <select id="concern" name="concern" required>
@@ -79,7 +88,7 @@
               <option>Other</option>
             </select>
 
-            <button class="btn btn-primary" type="submit">Submit</button>
+            <button class="btn btn-primary" type="submit">Send Request</button>
             <p class="submit-status" aria-live="polite"></p>
           </form>
         </article>
@@ -104,6 +113,7 @@
             <li><a href="start-a-trucking-company.html">Start a Trucking Company</a></li>
             <li><a href="us-operations.html">U.S. Operations</a></li>
             <li><a href="financial-services.html">Financial Services</a></li>
+            <li><a href="resources.html">Resources</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </div>
@@ -131,29 +141,30 @@
       if (consultationForm) {
         const submitButton = consultationForm.querySelector('button[type="submit"]');
         const submitStatus = consultationForm.querySelector(".submit-status");
+        const nextField = consultationForm.querySelector('input[name="_next"]');
 
-        const updateSubmitState = () => {
-          const formIsValid = consultationForm.checkValidity();
-          submitButton.disabled = !formIsValid;
+        // After sending, return visitors to the thank-you page on this same site
+        // (works on Vercel previews, the real domain, and locally).
+        if (nextField && location.protocol.startsWith("http")) {
+          nextField.value = new URL("thank-you.html", location.href).href;
+        }
 
-          if (!formIsValid) {
-            submitStatus.textContent = "Please complete all required fields to continue.";
-          } else {
-            submitStatus.textContent = "";
-          }
-        };
-
-        consultationForm.addEventListener("input", updateSubmitState);
-        consultationForm.addEventListener("change", updateSubmitState);
+        // The browser highlights the first missing field; we also say so in words.
+        consultationForm.addEventListener(
+          "invalid",
+          () => {
+            submitStatus.textContent = "Please complete the highlighted fields, then send again.";
+          },
+          true
+        );
 
         consultationForm.addEventListener("submit", () => {
           submitButton.disabled = true;
-          submitButton.textContent = "Submitting...";
-          submitStatus.textContent = "Sending your consultation request...";
+          submitButton.textContent = "Sending…";
+          submitStatus.textContent = "Sending your consultation request…";
         });
-
-        updateSubmitState();
       }
     </script>
+    <script type="module" src="site.js"></script>
   </body>
 </html>

@@ -11,6 +11,8 @@
   --brand: #1e72b6;
   --brand-dark: #0f4f86;
   --navy: #000000;
+  --accent: #1e72b6;
+  --header-ink: #ffffff;
   --shadow: 0 12px 28px rgba(13, 43, 69, 0.1);
   --container: min(1140px, calc(100% - 2.4rem));
 }
@@ -67,8 +69,7 @@ ul {
   grid-template-columns: auto 1fr auto;
   gap: 1rem;
   align-items: center;
-  position: sticky;
-  top: 0.7rem;
+  position: relative;
   z-index: 10;
   box-shadow: var(--shadow);
   backdrop-filter: blur(6px);
@@ -82,7 +83,7 @@ ul {
 
 .logo-subtitle {
   font-size: 0.85rem;
-  color: var(--ink-soft);
+  color: var(--header-ink);
 }
 
 .brand-row {
@@ -91,6 +92,21 @@ ul {
   flex-wrap: nowrap;
   gap: 0.75rem;
   margin-bottom: 0.2rem;
+}
+
+.nav-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.4rem;
+  font: inherit;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--navy);
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.5rem 0.95rem;
+  cursor: pointer;
 }
 
 .brand-logo {
@@ -104,7 +120,7 @@ ul {
   font-size: 1.45rem;
   font-weight: 900;
   letter-spacing: 0.01em;
-  color: var(--navy);
+  color: var(--header-ink);
   line-height: 1.1;
   white-space: nowrap;
 }
@@ -119,7 +135,7 @@ ul {
 .main-nav a {
   font-size: 0.9rem;
   font-weight: 700;
-  color: var(--ink-soft);
+  color: var(--header-ink);
   border-radius: 999px;
   padding: 0.45rem 0.75rem;
 }
@@ -170,10 +186,10 @@ button.btn:disabled {
 
 .hero {
   margin-top: 1rem;
-  min-height: 520px;
+  min-height: 440px;
   color: var(--ink);
   background-color: #ffffff;
-  background-image: url("Assets/Main website photo.png");
+  background-image: url("Assets/hero-truck.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -186,7 +202,12 @@ button.btn:disabled {
 .hero-overlay {
   position: absolute;
   inset: 0;
-  display: none;
+  background: linear-gradient(
+    90deg,
+    rgba(5, 25, 45, 0.82) 0%,
+    rgba(5, 25, 45, 0.6) 55%,
+    rgba(5, 25, 45, 0.25) 100%
+  );
 }
 
 .hero-content {
@@ -211,11 +232,12 @@ button.btn:disabled {
   font-size: clamp(1.02rem, 1.8vw, 1.26rem);
   font-weight: 900;
   color: #ffd200;
-  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.62);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
 
 .hero h1 {
-  color: var(--navy);
+  color: #ffffff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
   font-size: clamp(1.75rem, 3.7vw, 3rem);
   max-width: 760px;
   margin-top: 0.65rem;
@@ -232,7 +254,9 @@ button.btn:disabled {
   border-left: 4px solid #d4dce4;
   padding: 0.55rem 0.7rem;
   border-radius: 0.55rem;
-  background: rgba(248, 250, 252, 0.72);
+  background: rgba(248, 250, 252, 0.92);
+  border-left-color: #ffd200;
+  font-weight: 600;
 }
 
 .card {
@@ -242,6 +266,10 @@ button.btn:disabled {
   border-radius: 1rem;
   padding: 1.5rem;
   box-shadow: var(--shadow);
+}
+
+.card p + p {
+  margin-top: 0.9rem;
 }
 
 .card h2 {
@@ -437,6 +465,13 @@ textarea {
   font: inherit;
 }
 
+@media (min-width: 1041px) {
+  .site-header {
+    position: sticky;
+    top: 0.7rem;
+  }
+}
+
 @media (max-width: 1040px) {
   .site-header {
     grid-template-columns: 1fr;
@@ -453,6 +488,51 @@ textarea {
 }
 
 @media (max-width: 700px) {
+  .site-header {
+    grid-template-columns: 1fr auto;
+    text-align: left;
+    justify-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .main-nav,
+  .header-cta {
+    display: none;
+  }
+
+  .site-header.nav-open .main-nav {
+    display: flex;
+    flex-direction: column;
+    grid-column: 1 / -1;
+    gap: 0.15rem;
+  }
+
+  .site-header.nav-open .header-cta {
+    display: inline-block;
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .company-name {
+    font-size: 1.25rem;
+  }
+
+  .hero {
+    min-height: 0;
+  }
+
+  .hero-content {
+    padding: 2.5rem 0 2rem;
+  }
+
+  .hero-overlay {
+    background: rgba(5, 25, 45, 0.7);
+  }
+
   .card,
   .page-hero {
     padding: 1.15rem;
@@ -461,4 +541,127 @@ textarea {
   .chips {
     grid-template-columns: 1fr;
   }
+}
+
+.faq h3 {
+  margin-top: 1.2rem;
+  margin-bottom: 0.35rem;
+}
+
+.faq h2 + h3 {
+  margin-top: 0;
+}
+
+.tile ul {
+  margin-top: 0.5rem;
+}
+
+/* Accessibility and touch polish */
+html {
+  scroll-padding-top: 6rem;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+h2.sub-heading {
+  font-size: 1.15rem;
+  margin-bottom: 0.7rem;
+}
+
+.card h2.sub-heading {
+  font-size: 1.15rem;
+  margin-bottom: 0.7rem;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: -4rem;
+  z-index: 20;
+  background: #ffffff;
+  color: var(--navy);
+  font-weight: 800;
+  padding: 0.6rem 1rem;
+  border-radius: 0.6rem;
+  border: 2px solid var(--brand-dark);
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #ffd200;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--brand-dark);
+}
+
+.site-footer a:focus-visible,
+.cta a:focus-visible,
+.card a:focus-visible,
+.tile a:focus-visible {
+  outline-color: var(--brand);
+  box-shadow: none;
+}
+
+a,
+button,
+input,
+select {
+  touch-action: manipulation;
+}
+
+select {
+  background-color: #ffffff;
+  color: var(--ink);
+}
+
+.btn,
+.main-nav a {
+  transition-property: transform, box-shadow, opacity, background-color;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .btn:hover {
+    transform: none;
+  }
+}
+
+.hero-actions {
+  margin-top: 1.5rem;
+}
+
+.what-we-do {
+  margin-top: 1.4rem;
+}
+
+.what-we-do h2 {
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  margin-bottom: 0.9rem;
+}
+
+.what-we-do .chips {
+  margin-top: 0;
+}
+
+.what-we-do .chips p {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-left: 4px solid #ffd200;
+  font-weight: 600;
 }

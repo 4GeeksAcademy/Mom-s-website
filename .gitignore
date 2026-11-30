@@ -23,3 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 .vercel
+
+# Installed Claude skills (large; reinstall with npx skills add)
+.claude/skills/

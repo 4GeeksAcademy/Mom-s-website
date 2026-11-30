@@ -4,45 +4,92 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Resources | FlowFreight</title>
+    <meta name="theme-color" content="#1e72b6" />
     <link rel="stylesheet" href="site.css" />
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
     <header class="site-header">
       <div class="logo-block">
+        <a class="brand-row" href="index.html">
+          <img class="brand-logo" src="Assets/flowfreight-logo.png" alt="" width="45" height="45" />
+          <span class="company-name">FlowFreight</span>
+        </a>
         <p class="logo-title">Compliance, Bookkeeping &amp; Tax Solutions</p>
         <p class="logo-subtitle">For Trucking Companies</p>
       </div>
-      <nav class="main-nav" aria-label="Primary">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        <span aria-hidden="true">&#9776;</span> Menu
+      </button>
+      <nav id="main-nav" class="main-nav" aria-label="Primary">
         <a href="index.html">Home</a>
         <a href="about.html">About Us</a>
         <a href="services.html">Services</a>
         <a href="start-a-trucking-company.html">Start a Trucking Company</a>
         <a href="us-operations.html">U.S. Operations</a>
         <a href="financial-services.html">Financial Services</a>
-        <a class="active" href="resources.html">Resources</a>
-        <a href="contact.html">Contact us</a>
+        <a class="active" aria-current="page" href="resources.html">Resources</a>
+        <a href="contact.html">Contact</a>
       </nav>
-      <a class="btn btn-primary" href="contact.html">Request Consultation</a>
+      <a class="btn btn-primary header-cta" href="contact.html">Request Consultation</a>
     </header>
 
-    <main>
+    <main id="main">
       <section class="page-hero"><h1>Resources</h1></section>
       <section class="page-content tiles">
         <article class="tile">
-          <h3>Regulatory Updates</h3>
-          <p>NSC, DOT, and FMCSA updates.</p>
+          <h2 class="sub-heading">Canada</h2>
+          <ul>
+            <li><a class="contact-link" href="https://www.ccmta.ca/en/national-safety-code" target="_blank" rel="noopener">National Safety Code (CCMTA)</a></li>
+          </ul>
         </article>
         <article class="tile">
-          <h3>Compliance Tips</h3>
-          <p>Driver files, HOS, roadside inspections.</p>
+          <h2 class="sub-heading">United States</h2>
+          <ul>
+            <li><a class="contact-link" href="https://www.fmcsa.dot.gov/" target="_blank" rel="noopener">FMCSA (USDOT &amp; MC numbers)</a></li>
+            <li><a class="contact-link" href="https://clearinghouse.fmcsa.dot.gov/" target="_blank" rel="noopener">Drug &amp; Alcohol Clearinghouse</a></li>
+            <li><a class="contact-link" href="https://plan.ucr.gov/" target="_blank" rel="noopener">Unified Carrier Registration (UCR)</a></li>
+          </ul>
         </article>
         <article class="tile">
-          <h3>IFTA &amp; IRP Resources</h3>
-          <p>Deadlines and reminders.</p>
+          <h2 class="sub-heading">IFTA &amp; IRP</h2>
+          <ul>
+            <li><a class="contact-link" href="https://www.iftach.org/" target="_blank" rel="noopener">International Fuel Tax Association</a></li>
+            <li><a class="contact-link" href="https://www.irponline.org/" target="_blank" rel="noopener">International Registration Plan</a></li>
+          </ul>
         </article>
-        <article class="tile">
-          <h3>FAQ</h3>
-          <p>Contact us for consultation-based answers tailored to your operation.</p>
+      </section>
+
+      <section class="page-content">
+        <article class="card faq">
+          <h2>Frequently Asked Questions</h2>
+
+          <h3>When are IFTA quarterly reports due?</h3>
+          <p>
+            The last day of the month after each quarter ends: April 30, July 31, October 31 and January 31.
+            We prepare and file these reports and keep your fuel records organized between quarters.
+          </p>
+
+          <h3>Do Canadian carriers need a USDOT number to run in the United States?</h3>
+          <p>
+            Generally, yes. Carriers operating commercial vehicles into the U.S. need a USDOT number, and for-hire
+            carriers usually need operating authority (an MC number) as well. We can review your operation and set up
+            what applies to you.
+          </p>
+
+          <h3>I already have an audit scheduled. Can you still help?</h3>
+          <p>
+            Yes. We help with audit preparation, responses and representation, including NSC new entrant audits and DOT audits.
+          </p>
+
+          <h3>Do you work with owner-operators who have one truck?</h3>
+          <p>
+            Yes. We work with owner-operators, small fleets and growing carriers.
+          </p>
+
+          <div class="button-row">
+            <a class="btn btn-primary" href="contact.html">Ask Us a Question</a>
+          </div>
         </article>
       </section>
     </main>
@@ -65,6 +112,7 @@
             <li><a href="start-a-trucking-company.html">Start a Trucking Company</a></li>
             <li><a href="us-operations.html">U.S. Operations</a></li>
             <li><a href="financial-services.html">Financial Services</a></li>
+            <li><a href="resources.html">Resources</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </div>
@@ -86,5 +134,6 @@
       </div>
       <p class="footer-legal">&copy; 2026 FlowFreight. All rights reserved.</p>
     </footer>
+    <script type="module" src="site.js"></script>
   </body>
 </html>
